@@ -115,6 +115,20 @@
       border-radius: 7px;
       display: block;
     }
+    .lang-control {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+    .lang-globe {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--accent);
+      pointer-events: none;
+      z-index: 1;
+    }
     .lang-select {
       font: inherit;
       font-size: 13px;
@@ -123,9 +137,9 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 6px 14px;
+      padding: 6px 14px 6px 32px;
       cursor: pointer;
-      min-width: 126px;
+      min-width: 134px;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
     }
     @supports (appearance: base-select) {
@@ -204,7 +218,12 @@
         <img src="./icon.png?v=3" alt="PastelClip" />
         <span>PastelClip</span>
       </a>
-      <div>
+      <div class="lang-control">
+        <svg class="lang-globe" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"></circle>
+          <path d="M2 12h20"></path>
+          <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+        </svg>
         <label for="lang-switcher" class="sr-only">Language</label>
         <select id="lang-switcher" name="lang" class="lang-select" aria-label="Language">
           <option value="ja">日本語</option>
