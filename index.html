@@ -1,92 +1,416 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PastelClip — Support / サポート</title>
+  <meta name="color-scheme" content="light dark" />
+  <title>PastelClip — Support</title>
   <link rel="icon" type="image/png" href="./icon.png" />
   <meta property="og:title" content="PastelClip — Liquid Glass Clipboard Manager for macOS" />
-  <meta property="og:description" content="Cute pastel Liquid Glass clipboard manager with full Adobe Photoshop/Illustrator format preservation." />
+  <meta property="og:description" content="Silky-fast pastel Liquid Glass clipboard manager with native Adobe Photoshop/Illustrator format preservation and offline Vision OCR." />
   <meta property="og:image" content="./og-banner.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <style>
     :root {
-      --bg: linear-gradient(135deg, #fff1f6 0%, #f6f1ff 50%, #effcf9 100%);
-      --card: rgba(255, 255, 255, 0.78);
-      --accent: #f278a3;
-      --text: #2a2433;
-      --muted: #6e657a;
+      color-scheme: light dark;
+      --bg-light: linear-gradient(135deg, #fff1f6 0%, #f6f1ff 50%, #effcf9 100%);
+      --bg-dark: linear-gradient(135deg, #1d1624 0%, #171a2b 50%, #142124 100%);
+      --card-light: rgba(255, 255, 255, 0.78);
+      --card-dark: rgba(34, 30, 44, 0.76);
+      --border-light: rgba(255, 255, 255, 0.92);
+      --border-dark: rgba(255, 255, 255, 0.14);
+      --accent-light: #e45a8b;
+      --accent-dark: #ff8fb7;
+      --text-light: #2a2433;
+      --text-dark: #f5f2fa;
+      --muted-light: #6e657a;
+      --muted-dark: #b6aec4;
+      --pill-bg-light: rgba(242, 120, 163, 0.14);
+      --pill-bg-dark: rgba(255, 143, 183, 0.18);
+      --surface-light: rgba(255, 255, 255, 0.72);
+      --surface-dark: rgba(46, 40, 60, 0.78);
+
+      --bg: var(--bg-light);
+      --card: var(--card-light);
+      --border: var(--border-light);
+      --accent: var(--accent-light);
+      --text: var(--text-light);
+      --muted: var(--muted-light);
+      --pill-bg: var(--pill-bg-light);
+      --surface: var(--surface-light);
+      accent-color: var(--accent);
     }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: var(--bg-dark);
+        --card: var(--card-dark);
+        --border: var(--border-dark);
+        --accent: var(--accent-dark);
+        --text: var(--text-dark);
+        --muted: var(--muted-dark);
+        --pill-bg: var(--pill-bg-dark);
+        --surface: var(--surface-dark);
+      }
+    }
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --card: light-dark(var(--card-light), var(--card-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+        --accent: light-dark(var(--accent-light), var(--accent-dark));
+        --text: light-dark(var(--text-light), var(--text-dark));
+        --muted: light-dark(var(--muted-light), var(--muted-dark));
+        --pill-bg: light-dark(var(--pill-bg-light), var(--pill-bg-dark));
+        --surface: light-dark(var(--surface-light), var(--surface-dark));
+      }
+    }
+    * { box-sizing: border-box; }
     body {
       margin: 0;
       min-height: 100vh;
-      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "SF Pro Rounded", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Apple SD Gothic Neo", "SF Pro Rounded", sans-serif;
       background: var(--bg);
       color: var(--text);
       display: flex;
       justify-content: center;
-      padding: 40px 18px;
-      box-sizing: border-box;
+      padding: 36px 18px;
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
     }
     .container {
       width: 100%;
-      max-width: 720px;
+      max-width: 740px;
       background: var(--card);
-      backdrop-filter: blur(24px);
-      -webkit-backdrop-filter: blur(24px);
-      border: 1px solid rgba(255, 255, 255, 0.9);
-      border-radius: 26px;
-      padding: 36px;
-      box-shadow: 0 20px 50px rgba(180, 110, 145, 0.14);
+      backdrop-filter: blur(26px);
+      -webkit-backdrop-filter: blur(26px);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 32px 34px 34px;
+      box-shadow: 0 22px 54px rgba(150, 95, 130, 0.16);
     }
-    h1 { margin: 0 0 8px; font-size: 28px; }
-    h2 { margin-top: 28px; font-size: 18px; color: var(--accent); }
-    p, li { line-height: 1.75; color: var(--text); }
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .brand-mini {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: -0.01em;
+    }
+    .brand-mini img {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      display: block;
+    }
+    .lang-select {
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 14px;
+      cursor: pointer;
+      min-width: 126px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    }
+    @supports (appearance: base-select) {
+      .lang-select,
+      .lang-select::picker(select) {
+        appearance: base-select;
+      }
+      .lang-select {
+        display: inline-flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .lang-select::picker(select) {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 6px;
+        margin-top: 6px;
+        box-shadow: 0 14px 36px rgba(0, 0, 0, 0.16);
+        backdrop-filter: blur(22px);
+      }
+      .lang-select::picker-icon {
+        color: var(--accent);
+      }
+      .lang-select option {
+        padding: 7px 12px;
+        border-radius: 10px;
+        color: var(--text);
+        cursor: pointer;
+      }
+      .lang-select option:hover {
+        background: var(--pill-bg);
+      }
+      .lang-select option::checkmark {
+        color: var(--accent);
+      }
+    }
+    .hero-banner {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-radius: 20px;
+      margin-bottom: 22px;
+      display: block;
+      box-shadow: 0 12px 30px rgba(130, 90, 130, 0.16);
+    }
+    .header-row {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 14px;
+    }
+    .app-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 15px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 6px 14px rgba(120, 80, 140, 0.18));
+    }
     .badge {
       display: inline-block;
-      background: rgba(242, 120, 163, 0.15);
+      background: var(--pill-bg);
       color: var(--accent);
       font-weight: 700;
-      font-size: 12px;
-      padding: 4px 12px;
+      font-size: 11.5px;
+      padding: 3.5px 11px;
       border-radius: 999px;
-      margin-bottom: 16px;
+      margin-bottom: 5px;
     }
+    h1 { margin: 0; font-size: 26px; letter-spacing: -0.02em; }
+    h2 { margin: 26px 0 10px; font-size: 17px; color: var(--accent); }
+    p, li { line-height: 1.75; color: var(--text); }
+    ul { padding-left: 20px; margin: 0; }
+    li { margin-bottom: 6px; }
     a { color: var(--accent); font-weight: 600; text-decoration: none; }
     a:hover { text-decoration: underline; }
-    .footer { margin-top: 36px; font-size: 13px; color: var(--muted); }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .pill-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: var(--pill-bg);
+      color: var(--accent);
+      font-size: 13.5px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .pill-link:hover {
+      text-decoration: none;
+      filter: brightness(0.96);
+    }
+    .footer {
+      margin-top: 34px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(128, 128, 128, 0.18);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    @media (max-width: 560px) {
+      .container { padding: 22px 20px; border-radius: 22px; }
+      h1 { font-size: 22px; }
+    }
   </style>
 </head>
 <body>
   <main class="container">
-    <img src="./og-banner.png" alt="PastelClip Banner" style="width:100%; border-radius:18px; margin-bottom:22px; box-shadow: 0 10px 28px rgba(140,100,140,0.16);" />
-    <div style="display:flex; align-items:center; gap:14px; margin-bottom:12px;">
-      <img src="./icon.png" alt="PastelClip Icon" style="width:56px; height:56px; border-radius:14px;" />
+    <div class="top-bar">
+      <div class="brand-mini">
+        <img src="./icon.png" alt="PastelClip" />
+        <span>PastelClip</span>
+      </div>
       <div>
-        <span class="badge" style="margin-bottom:4px;">macOS Liquid Glass Clipboard Manager</span>
-        <h1 style="margin:0;">PastelClip Support / サポート / 지원</h1>
+        <label for="lang-switcher" class="sr-only">Language</label>
+        <select id="lang-switcher" name="lang" class="lang-select" aria-label="Language">
+          <option value="ja">日本語</option>
+          <option value="en">English</option>
+          <option value="ko">한국어</option>
+        </select>
       </div>
     </div>
-    <p>PastelClip をご利用いただきありがとうございます。Thank you for using PastelClip.</p>
 
-    <h2>主な特徴 / Key Features / 주요 기능</h2>
-    <ul>
-      <li><strong>macOS Liquid Glass &amp; 10 Pastel Themes</strong> — ライト／ダーク／システム連動＆10色のパステルテーマ</li>
-      <li><strong>Adobe Photoshop &amp; Illustrator Full UTI Support</strong> — ベクター・レイヤー等の独自コピー形式をそのまま保持</li>
-      <li><strong>100% Offline Vision OCR &amp; Rich Links</strong> — 画像内の文字検索・コピー（日/英/韓）＆ URL タイトル表示</li>
-      <li><strong>Pinboards, Paste Stack &amp; Fast Search</strong> — フォルダ整理（⌃0〜⌃9）・連続ペースト・検索ハイライト・クイックルック</li>
-      <li><strong>Privacy-First &amp; Optional iCloud Drive Sync</strong> — 外部収集ゼロ・一時データ自動除外・必要に応じて iCloud Drive 同期</li>
-    </ul>
+    <img class="hero-banner" src="./og-banner.png" alt="PastelClip Liquid Glass Banner" />
 
-    <h2>お問い合わせ / Contact / 문의</h2>
-    <p>ご質問・不具合報告・ご要望は以下よりご連絡ください。<br />
-    For questions, bug reports, or feedback, please reach out via:<br />
-    Support: <a href="https://github.com/jbzcmnkbw2-ux/pastelclip-site/issues">GitHub Support Issues</a></p>
+    <div class="header-row">
+      <img class="app-icon" src="./icon.png" alt="PastelClip App Icon" />
+      <div>
+        <span class="badge" id="i18n-badge"></span>
+        <h1 id="i18n-title"></h1>
+      </div>
+    </div>
 
-    <h2>リンク / Links / 링크</h2>
-    <p><a href="./privacy.html">プライバシーポリシー / Privacy Policy / 개인정보 처리방침</a></p>
+    <p id="i18n-intro"></p>
 
-    <div class="footer">© 2026 PastelClip. All rights reserved.</div>
+    <h2 id="i18n-features-heading"></h2>
+    <ul id="i18n-features-list"></ul>
+
+    <h2 id="i18n-contact-heading"></h2>
+    <p id="i18n-contact-desc"></p>
+    <div class="btn-row">
+      <a class="pill-link" href="https://github.com/jbzcmnkbw2-ux/pastelclip-site/issues" id="i18n-issues-btn"></a>
+      <a class="pill-link" href="./privacy.html" id="i18n-privacy-btn"></a>
+    </div>
+
+    <div class="footer" id="i18n-footer">© 2026 PastelClip. All rights reserved.</div>
   </main>
+
+  <script>
+    (function () {
+      const COPY = {
+        ja: {
+          pageTitle: "PastelClip — サポート",
+          badge: "macOS Liquid Glass クリップボード管理",
+          title: "PastelClip サポート",
+          intro: "PastelClip をご利用いただきありがとうございます。macOS の Liquid Glass に美しく溶け込む、軽くて可愛いプライバシー重視のクリップボード履歴アプリです。",
+          featuresHeading: "主な特徴",
+          features: [
+            "<strong>macOS Liquid Glass ＆ 10色のパステルテーマ</strong> — ライト／ダーク／システム連動モード＆「透明度を下げる」設定に完全対応",
+            "<strong>Photoshop・Illustrator 独自データ保持</strong> — ベクターやレイヤーなど全ペーストボード形式（UTI）をそのまま保存・復元",
+            "<strong>100% オフライン Vision OCR ＆ リッチリンク</strong> — スクショや画像内の文字を検索・コピー可能、URL タイトルを自動表示",
+            "<strong>フォルダ整理・高速検索・連続ペースト</strong> — ⌃0〜⌃9 でフォルダ一発切替、検索ワードハイライト、Space キー拡大対応",
+            "<strong>安心のプライバシー＆iCloud Drive 同期</strong> — 外部収集ゼロ・一時データ自動除外・必要に応じて iCloud Drive 同期＆バックアップ"
+          ],
+          contactHeading: "お問い合わせ・不具合報告",
+          contactDesc: "ご質問、不具合の報告、機能のご要望は以下の GitHub Issues よりお気軽にご連絡ください。",
+          issuesBtn: "GitHub Issues で問い合わせる →",
+          privacyBtn: "プライバシーポリシーを見る",
+          footer: "© 2026 PastelClip. All rights reserved."
+        },
+        en: {
+          pageTitle: "PastelClip — Support",
+          badge: "macOS Liquid Glass Clipboard Manager",
+          title: "PastelClip Support",
+          intro: "Thank you for using PastelClip — a silky-fast, privacy-first clipboard history manager crafted natively for macOS Liquid Glass.",
+          featuresHeading: "Key Features",
+          features: [
+            "<strong>macOS Liquid Glass &amp; 10 Pastel Themes</strong> — Supports Light, Dark, and System appearance plus Reduce Transparency.",
+            "<strong>Native Adobe Photoshop &amp; Illustrator Support</strong> — Preserves full pasteboard UTIs including layers and vector data.",
+            "<strong>100% Offline Vision OCR &amp; Rich Links</strong> — Search and copy text inside screenshots on-device, plus clean URL titles.",
+            "<strong>Pinboard Folders, Instant Search &amp; Paste Stack</strong> — Jump folders with ⌃0–⌃9, live match highlighting, and Space Quick Look.",
+            "<strong>Privacy-First &amp; Optional iCloud Drive Sync</strong> — Zero tracking or telemetry, automatic sensitive-data filtering, and local backups."
+          ],
+          contactHeading: "Contact &amp; Feedback",
+          contactDesc: "For questions, bug reports, or feature requests, please open an issue on GitHub:",
+          issuesBtn: "Open GitHub Support Issues →",
+          privacyBtn: "View Privacy Policy",
+          footer: "© 2026 PastelClip. All rights reserved."
+        },
+        ko: {
+          pageTitle: "PastelClip — 지원",
+          badge: "macOS Liquid Glass 클립보드 관리자",
+          title: "PastelClip 지원",
+          intro: "PastelClip을 사용해 주셔서 감사합니다. macOS Liquid Glass에 아름답게 어우러지는 초경량·프라이버시 중심 클립보드 기록 관리자입니다.",
+          featuresHeading: "주요 기능",
+          features: [
+            "<strong>macOS Liquid Glass 및 10가지 파스텔 테마</strong> — 라이트/다크/시스템 모드와 ‘투명도 줄이기’ 손쉬운 사용 설정에 완벽 연동",
+            "<strong>Photoshop·Illustrator 원본 데이터 유지</strong> — 벡터·레이어 등 모든 클립보드 형식(UTI)을 원본 그대로 저장 및 복원",
+            "<strong>100% 오프라인 Vision OCR 및 리치 링크</strong> — 스크린샷·이미지 속 문자 검색 및 복사, URL 페이지 제목 자동 표시",
+            "<strong>폴더 정리·초고속 검색·연속 붙여넣기</strong> — ⌃0~⌃9 폴더 바로 전환, 검색어 하이라이트, Space 미리보기 확대 지원",
+            "<strong>안심 프라이버시 및 iCloud Drive 동기화</strong> — 외부 수집 제로, 임시 데이터 자동 제외, 필요 시 iCloud Drive 동기화 및 백업"
+          ],
+          contactHeading: "문의 및 버그 제보",
+          contactDesc: "질문, 오류 제보 또는 기능 제안은 아래 GitHub Issues를 통해 언제든 남겨 주세요.",
+          issuesBtn: "GitHub Issues로 문의하기 →",
+          privacyBtn: "개인정보 처리방침 보기",
+          footer: "© 2026 PastelClip. All rights reserved."
+        }
+      };
+
+      const VALID = ["ja", "en", "ko"];
+
+      function detectDefaultLang() {
+        const params = new URLSearchParams(window.location.search);
+        const paramLang = (params.get("lang") || "").toLowerCase().slice(0, 2);
+        if (VALID.includes(paramLang)) return paramLang;
+
+        try {
+          const saved = localStorage.getItem("pastelclip-lang");
+          if (saved && VALID.includes(saved)) return saved;
+        } catch (_) {}
+
+        const candidates = []
+          .concat(Array.isArray(navigator.languages) ? navigator.languages : [])
+          .concat(navigator.language ? [navigator.language] : []);
+        for (const raw of candidates) {
+          const code = String(raw || "").toLowerCase();
+          if (code.startsWith("ja")) return "ja";
+          if (code.startsWith("ko")) return "ko";
+          if (code.startsWith("en")) return "en";
+        }
+
+        const ua = (navigator.userAgent || "").toLowerCase();
+        if (/(?:^|[\s;(])ja(?:[-_][a-z]+)?(?:$|[\s;)])/.test(ua)) return "ja";
+        if (/(?:^|[\s;(])ko(?:[-_][a-z]+)?(?:$|[\s;)])/.test(ua)) return "ko";
+        return "en";
+      }
+
+      const select = document.getElementById("lang-switcher");
+
+      function render(lang, syncURL) {
+        const safe = VALID.includes(lang) ? lang : "en";
+        const t = COPY[safe];
+        document.documentElement.lang = safe;
+        document.title = t.pageTitle;
+        select.value = safe;
+
+        document.getElementById("i18n-badge").textContent = t.badge;
+        document.getElementById("i18n-title").textContent = t.title;
+        document.getElementById("i18n-intro").textContent = t.intro;
+        document.getElementById("i18n-features-heading").textContent = t.featuresHeading;
+        document.getElementById("i18n-features-list").innerHTML = t.features.map((f) => "<li>" + f + "</li>").join("");
+        document.getElementById("i18n-contact-heading").innerHTML = t.contactHeading;
+        document.getElementById("i18n-contact-desc").textContent = t.contactDesc;
+        document.getElementById("i18n-issues-btn").textContent = t.issuesBtn;
+
+        const privacyLink = document.getElementById("i18n-privacy-btn");
+        privacyLink.textContent = t.privacyBtn;
+        privacyLink.href = "./privacy.html?lang=" + safe;
+        document.getElementById("i18n-footer").textContent = t.footer;
+
+        if (syncURL) {
+          try {
+            localStorage.setItem("pastelclip-lang", safe);
+            const url = new URL(window.location.href);
+            url.searchParams.set("lang", safe);
+            window.history.replaceState({}, "", url.toString());
+          } catch (_) {}
+        }
+      }
+
+      select.addEventListener("change", function () {
+        render(select.value, true);
+      });
+
+      render(detectDefaultLang(), false);
+    })();
+  </script>
 </body>
 </html>
