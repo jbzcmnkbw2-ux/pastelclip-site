@@ -219,6 +219,7 @@
     li { margin-bottom: 6px; }
     a { color: var(--accent); font-weight: 500; text-decoration: none; }
     a:hover { text-decoration: underline; }
+    .contact-note { margin: -6px 0 0; font-size: 13px; color: var(--muted); }
     .btn-row {
       display: flex;
       flex-wrap: wrap;
@@ -318,6 +319,7 @@
 
     <h2 id="i18n-contact-heading"></h2>
     <p id="i18n-contact-desc"></p>
+    <p class="contact-note" id="i18n-contact-note"></p>
     <div class="btn-row">
       <a class="pill-link" href="https://github.com/jbzcmnkbw2-ux/pastelclip-site/issues" id="i18n-issues-btn"></a>
       <a class="pill-link" href="./privacy.html" id="i18n-privacy-btn"></a>
@@ -351,6 +353,7 @@
           ],
           contactHeading: "お問い合わせ",
           contactDesc: "ご質問・不具合の報告・ご要望は以下よりお気軽にご連絡ください。",
+          contactNote: "お送りいただいた内容は、どなたでも閲覧できる公開ページに掲載されます。コピーした内容やパスワード、氏名・メールアドレスなどの個人情報は記載しないでください。スクリーンショットを添える際も、それらが写り込んでいないかご確認ください。",
           issuesBtn: "問い合わせる",
           privacyBtn: "プライバシーポリシー",
           footer: "© 2026 PastelClip. All rights reserved."
@@ -377,6 +380,7 @@
           ],
           contactHeading: "Contact",
           contactDesc: "For questions, bug reports, or feedback, please reach out below.",
+          contactNote: "Please note that your inquiry will be posted on a public page visible to anyone. For your privacy, please avoid including copied items, passwords, or personal information such as your name or email address. If you attach screenshots, please check that none of these details are visible.",
           issuesBtn: "Contact Us",
           privacyBtn: "Privacy Policy",
           footer: "© 2026 PastelClip. All rights reserved."
@@ -403,6 +407,7 @@
           ],
           contactHeading: "문의",
           contactDesc: "질문, 오류 제보 또는 의견이 있으시면 아래에서 편하게 연락해 주세요.",
+          contactNote: "보내주신 내용은 누구나 볼 수 있는 공개 페이지에 게시됩니다. 복사한 내용이나 비밀번호, 이름이나 이메일 주소 같은 개인정보는 적지 말아 주세요. 스크린샷을 첨부하실 때도 이러한 정보가 보이지 않는지 확인해 주세요.",
           issuesBtn: "문의하기",
           privacyBtn: "개인정보 처리방침",
           footer: "© 2026 PastelClip. All rights reserved."
@@ -454,6 +459,7 @@
         document.getElementById("i18n-adobe-list").innerHTML = t.adobe.map((f) => "<li>" + f + "</li>").join("");
         document.getElementById("i18n-contact-heading").innerHTML = t.contactHeading;
         document.getElementById("i18n-contact-desc").textContent = t.contactDesc;
+        document.getElementById("i18n-contact-note").textContent = t.contactNote;
         document.getElementById("i18n-issues-btn").textContent = t.issuesBtn;
 
         const privacyLink = document.getElementById("i18n-privacy-btn");
