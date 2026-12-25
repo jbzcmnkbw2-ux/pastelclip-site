@@ -219,7 +219,7 @@
     li { margin-bottom: 6px; }
     a { color: var(--accent); font-weight: 500; text-decoration: none; }
     a:hover { text-decoration: underline; }
-    .contact-note { margin: -6px 0 0; font-size: 13px; color: var(--muted); }
+    .contact-email { margin: -6px 0 0; font-size: 14px; color: var(--muted); overflow-wrap: anywhere; user-select: all; -webkit-user-select: all; }
     .btn-row {
       display: flex;
       flex-wrap: wrap;
@@ -319,9 +319,9 @@
 
     <h2 id="i18n-contact-heading"></h2>
     <p id="i18n-contact-desc"></p>
-    <p class="contact-note" id="i18n-contact-note"></p>
+    <p class="contact-email">pastelclip.app@gmail.com</p>
     <div class="btn-row">
-      <a class="pill-link" href="https://github.com/jbzcmnkbw2-ux/pastelclip-site/issues" id="i18n-issues-btn"></a>
+      <a class="pill-link" href="mailto:pastelclip.app@gmail.com" id="i18n-contact-btn"></a>
       <a class="pill-link" href="./privacy.html" id="i18n-privacy-btn"></a>
     </div>
 
@@ -353,8 +353,7 @@
           ],
           contactHeading: "お問い合わせ",
           contactDesc: "ご質問・不具合の報告・ご要望は以下よりお気軽にご連絡ください。",
-          contactNote: "お送りいただいた内容は、どなたでも閲覧できる公開ページに掲載されます。コピーした内容やパスワード、氏名・メールアドレスなどの個人情報は記載しないでください。スクリーンショットを添える際も、それらが写り込んでいないかご確認ください。",
-          issuesBtn: "問い合わせる",
+          contactBtn: "問い合わせる",
           privacyBtn: "プライバシーポリシー",
           footer: "© 2026 PastelClip. All rights reserved."
         },
@@ -380,8 +379,7 @@
           ],
           contactHeading: "Contact",
           contactDesc: "For questions, bug reports, or feedback, please reach out below.",
-          contactNote: "Please note that your inquiry will be posted on a public page visible to anyone. For your privacy, please avoid including copied items, passwords, or personal information such as your name or email address. If you attach screenshots, please check that none of these details are visible.",
-          issuesBtn: "Contact Us",
+          contactBtn: "Contact Us",
           privacyBtn: "Privacy Policy",
           footer: "© 2026 PastelClip. All rights reserved."
         },
@@ -395,7 +393,7 @@
             "<strong>10가지 파스텔 컬러 테마</strong> — 딸기 우유, 라벤더 미스트, 민트 소다 등 취향에 맞게 선택할 수 있으며 라이트/다크 모드를 모두 지원합니다.",
             "<strong>디자인 데이터 보존</strong> — Photoshop과 Illustrator의 이미지나 패스 등 지원 형식의 데이터를 항목별 용량 한도 내에서 저장하고 복원할 수 있습니다.",
             "<strong>이미지 텍스트 검색과 링크 제목</strong> — OCR은 Mac 내부에서 처리하며, 복사한 URL의 페이지 제목 표시는 설정에서 켠 경우에 사용할 수 있습니다.",
-            "<strong>컬렉션, 검색, 큐</strong> — 컬렉션으로 정리하고 빠르게 검색하며, 키보드 조작과 확대 미리보기, 항목을 순서대로 클립보드에 꺼내는 큐를 지원합니다.",
+            "<strong>컬렉션, 검색, 대기열</strong> — 컬렉션으로 정리하고 빠르게 검색하며, 키보드 조작과 확대 미리보기, 항목을 순서대로 클립보드에 복사하는 대기열을 지원합니다.",
             "<strong>개인정보 보호 설계와 선택형 동기화</strong> — 수집이나 추적 없이 기본으로 Mac에 저장됩니다. 동기화를 켜면 선택한 폴더에 저장되며, 백업 내보내기도 지원합니다."
           ],
           adobeHeading: "Photoshop과 Illustrator에서 복사할 때",
@@ -407,8 +405,7 @@
           ],
           contactHeading: "문의",
           contactDesc: "질문, 오류 제보 또는 의견이 있으시면 아래에서 편하게 연락해 주세요.",
-          contactNote: "보내주신 내용은 누구나 볼 수 있는 공개 페이지에 게시됩니다. 복사한 내용이나 비밀번호, 이름이나 이메일 주소 같은 개인정보는 적지 말아 주세요. 스크린샷을 첨부하실 때도 이러한 정보가 보이지 않는지 확인해 주세요.",
-          issuesBtn: "문의하기",
+          contactBtn: "문의하기",
           privacyBtn: "개인정보 처리방침",
           footer: "© 2026 PastelClip. All rights reserved."
         }
@@ -459,8 +456,7 @@
         document.getElementById("i18n-adobe-list").innerHTML = t.adobe.map((f) => "<li>" + f + "</li>").join("");
         document.getElementById("i18n-contact-heading").innerHTML = t.contactHeading;
         document.getElementById("i18n-contact-desc").textContent = t.contactDesc;
-        document.getElementById("i18n-contact-note").textContent = t.contactNote;
-        document.getElementById("i18n-issues-btn").textContent = t.issuesBtn;
+        document.getElementById("i18n-contact-btn").textContent = t.contactBtn;
 
         const privacyLink = document.getElementById("i18n-privacy-btn");
         privacyLink.textContent = t.privacyBtn;

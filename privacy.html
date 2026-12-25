@@ -268,10 +268,12 @@
           updated: "最終更新日：2026年12月25日",
           lead: "<strong>PastelClip</strong>（以下「本アプリ」）は、ユーザーのプライバシーを最優先に設計されています。",
           items: [
-            "<strong>個人情報の収集なし</strong>：本アプリは、個人情報、クリップボード履歴、利用状況データ、解析データ、クラッシュログを一切収集しません。",
-            "<strong>ローカル保存＆オフライン文字認識</strong>：コピーしたテキスト・画像・ファイル・デザインデータおよび画像内文字認識（OCR）は、同期機能をオンにしない限り、お使いの Mac 内でのみ処理・保存されます。",
-            "<strong>オプション機能（設定でいつでもオフ可能）</strong>：<ul><li><em>URL タイトル表示</em>：初期状態ではオフになっています。有効時のみ、コピーした URL のページタイトルを取得するため、Cookie を使用せず本アプリ独自の追跡情報も付与しない GET リクエストをリンク先へ送信します。なお、コピーした URL 自体にクエリパラメータ（トークンや識別子など）が含まれている場合、それらはリンク先のサーバーへそのまま送信されます。</li><li><em>iCloud Drive 同期</em>：同期機能は初期状態でオフになっています。オンにすると、履歴はユーザーが選択したフォルダ（iCloud Drive を推奨しますが、ほかのフォルダも選べます）に保存されて同期され、開発者のサーバーを経由することはありません。共有フォルダを選択した場合、そのフォルダにアクセスできる他のユーザーが履歴の内容を読める可能性がありますのでご注意ください。</li></ul>",
-            "<strong>機密データの自動除外</strong>：パスワード管理アプリや音声入力アプリなどが扱う一時的・機密なデータは、自動的に保存対象から除外されます。"
+            "<strong>個人情報の収集なし</strong>：開発者は、本アプリを通じてユーザーの個人情報、クリップボード履歴、利用状況データ、解析データ、またはクラッシュログを収集、販売、共有することはありません。",
+            "<strong>ローカル保存＆オフライン文字認識</strong>：コピー履歴は標準でお使いの Mac 内に保存され、画像内文字認識（OCR）は端末内で処理されます。任意の URL タイトル表示やフォルダ同期を有効にした場合のみ、下記の通信や選択フォルダへの保存が行われます。",
+            "<strong>オプション機能（設定でいつでもオフ可能）</strong>：<ul><li><em>URL タイトル表示</em>：初期状態ではオフになっています。有効時のみ、コピーまたは編集した URL のページタイトルを取得するため、Cookie を使用せず本アプリ独自の追跡情報も付与しない GET リクエストをリンク先へ送信します。なお、URL 自体にクエリパラメータ（トークンや識別子など）が含まれている場合、それらはリンク先のサーバーへそのまま送信されます。</li><li><em>iCloud Drive 同期</em>：同期機能は初期状態でオフになっています。オンにすると、履歴はユーザーが選択したフォルダ（iCloud Drive を推奨しますが、ほかのフォルダも選べます）に保存されて同期され、開発者のサーバーを経由することはありません。同期先にはコピー内容（同期する本体データは 1 件あたり最大 15 MB）のほか、画像プレビュー、OCR 認識文字、コピー元アプリ名、ファイルパス、コレクション、同期用のランダムな端末識別情報などが保存されます。同期をオフにしても、すでに保存されたデータは同期先に残ります。また、共有フォルダを選択した場合、そのフォルダにアクセスできる他のユーザーが内容を読める可能性がありますのでご注意ください。</li></ul>",
+            "<strong>バックアップの書き出しと復元</strong>：書き出したバックアップファイル（<code>.pastelclip</code>）には、履歴、画像、コレクション、およびアプリ設定（同期先や URL タイトル表示の設定を含む）が含まれます。ファイルは LZFSE で圧縮されていますが、アプリ独自の暗号化は行っていないため、安全な場所に保管してください。復元時は現在のデータと設定がバックアップ時点の内容に置き換わります。",
+            "<strong>機密データの自動除外</strong>：標準設定では、除外リストのアプリや、一時的・機密データの識別情報（マーカー）が付いたコピー、Secure Input 有効時のコピーを記録対象から除外します（除外アプリやこの保護機能は設定で変更できます。すべての機密情報を判別できるわけではありません）。",
+            "<strong>お問い合わせ</strong>：メールでお問い合わせいただいた場合、開発者は送信者のメールアドレス、お名前、本文、および添付ファイルを受け取ります。これらの情報は、お問い合わせへの返信および内容の調査・対応の目的のみに使用します。お問い合わせメールは Google のメールサービス（Gmail）で受信します。パスワードや、機密情報を含むクリップボード履歴・スクリーンショットは送信しないでください。"
           ],
           backLink: "← トップへ戻る",
           footer: "© 2026 PastelClip. All rights reserved."
@@ -282,10 +284,12 @@
           updated: "Last updated: December 25, 2026",
           lead: "<strong>PastelClip</strong> is designed with your privacy as the top priority.",
           items: [
-            "<strong>No Data Collection</strong>: PastelClip does not collect, store on external servers, sell, or share any personal data, clipboard contents, analytics, or telemetry.",
-            "<strong>Local Storage &amp; On-Device OCR</strong>: Unless you turn on sync, copied text, images, files, design data, and optical character recognition (OCR) are processed and stored solely on your Mac.",
-            "<strong>Optional Features (User-Controlled)</strong>:<ul><li><em>Link Title Preview</em>: Turned off by default. When enabled, PastelClip sends a cookie-free GET request (without adding any app tracking identifiers) to the copied URL solely to fetch its page title. Please note that if the copied URL itself contains query parameters (such as tokens or identifiers), those parameters are sent to the destination server as part of the URL.</li><li><em>iCloud Drive Sync</em>: Sync is turned off by default. When enabled, your history is saved and synced via a folder you choose (iCloud Drive is recommended, though other folders are supported) without passing through the developer's servers. Please note that if you select a shared folder, other people with access to that folder may be able to read your history.</li></ul>",
-            "<strong>Sensitive Data Exclusion</strong>: Temporary or confidential clipboard data from password managers and dictation apps is automatically excluded from history."
+            "<strong>No Data Collection</strong>: The developer does not collect, sell, or share your personal information, clipboard history, usage data, analytics, or crash logs through the app.",
+            "<strong>Local Storage &amp; On-Device OCR</strong>: Clipboard history is stored on your Mac by default, and optical character recognition (OCR) runs on-device. Network requests or external folder storage occur only when you enable the optional Link Title Preview or folder sync features described below.",
+            "<strong>Optional Features (User-Controlled)</strong>:<ul><li><em>Link Title Preview</em>: Turned off by default. When enabled, PastelClip sends a cookie-free GET request (without adding any app tracking identifiers) to the copied or edited URL solely to fetch its page title. Please note that if the URL itself contains query parameters (such as tokens or identifiers), those parameters are sent to the destination server as part of the URL.</li><li><em>iCloud Drive Sync</em>: Sync is turned off by default. When enabled, your data is saved and synced via a folder you choose (iCloud Drive is recommended, though other folders are supported) without passing through the developer's servers. The sync folder stores copied content (synced item payloads up to 15 MB per item), image previews, OCR text, source app names, file paths, Collections, and a random device identifier used for sync limits. Turning sync off does not delete data already saved in the sync folder. Please note that if you select a shared folder, other people with access to that folder may be able to read your history.</li></ul>",
+            "<strong>Backup Export &amp; Restore</strong>: Exported backup files (<code>.pastelclip</code>) contain your history, images, Collections, and app settings (including sync folder and Link Title Preview settings). Files are compressed with LZFSE but are not encrypted by PastelClip, so please store them securely. Restoring a backup replaces your current data and settings with those in the backup.",
+            "<strong>Sensitive Data Exclusion</strong>: By default, PastelClip excludes copies from apps in the exclusion list, clipboard items marked as temporary or confidential, and copies made while Secure Input is active (these protections and excluded apps can be changed in Settings, and not all sensitive content can be detected automatically).",
+            "<strong>Contacting Support</strong>: When you contact support by email, the developer receives your email address, name, message content, and any attachments. This information is used solely to reply to you and to investigate and address your inquiry. Support emails are received using Google's email service (Gmail). Please do not send passwords or any clipboard history or screenshots containing sensitive information."
           ],
           backLink: "← Back to PastelClip",
           footer: "© 2026 PastelClip. All rights reserved."
@@ -296,10 +300,12 @@
           updated: "최종 업데이트: 2026년 12월 25일",
           lead: "<strong>PastelClip</strong>은 사용자의 개인정보 보호를 최우선으로 설계되었습니다.",
           items: [
-            "<strong>개인정보 수집 없음</strong>: 본 앱은 개인정보, 클립보드 기록, 사용 통계, 충돌 로그를 일절 수집하지 않습니다.",
-            "<strong>로컬 저장 및 오프라인 문자 인식</strong>: 동기화를 켜지 않는 한, 복사한 텍스트·이미지·파일·디자인 데이터와 이미지 내 문자 인식(OCR)은 사용자의 Mac 내부에서만 처리 및 저장됩니다.",
-            "<strong>선택 기능 (설정에서 언제든 끄기 가능)</strong>:<ul><li><em>URL 제목 표시</em>: 기본적으로 꺼져 있습니다. 활성화한 경우에만 복사한 URL의 페이지 제목을 가져오기 위해 쿠키를 사용하지 않고 앱 자체의 추적 정보도 추가하지 않는 GET 요청을 해당 링크로 전송합니다. 단, 복사한 URL 자체에 쿼리 파라미터(토큰이나 식별자 등)가 포함되어 있는 경우 해당 정보는 링크 대상 서버로 그대로 전송됩니다.</li><li><em>iCloud Drive 동기화</em>: 동기화 기능은 기본적으로 꺼져 있습니다. 이 기능을 켜면 기록이 사용자가 직접 선택한 폴더(iCloud Drive를 권장하며 다른 폴더도 선택 가능)에 저장되어 동기화되며, 개발자의 서버를 거치지 않습니다. 공유 폴더를 선택하는 경우 해당 폴더에 접근할 수 있는 다른 사람이 기록을 읽을 수 있으므로 주의해 주세요.</li></ul>",
-            "<strong>민감 정보 자동 제외</strong>: 비밀번호 관리자나 음성 입력 앱 등이 다루는 임시·기밀 데이터는 자동으로 기록에서 제외됩니다."
+            "<strong>개인정보 수집 없음</strong>: 개발자는 앱을 통해 사용자의 개인정보, 클립보드 기록, 사용 데이터, 분석 데이터 또는 충돌 로그를 수집, 판매 또는 공유하지 않습니다.",
+            "<strong>로컬 저장 및 오프라인 문자 인식</strong>: 복사 기록은 기본적으로 사용자의 Mac 내부에 저장되며 이미지 내 문자 인식(OCR)은 기기 내에서 처리됩니다. 선택 기능인 URL 제목 표시나 폴더 동기화를 활성화한 경우에만 아래에 안내된 통신 또는 선택한 폴더 저장이 이루어집니다.",
+            "<strong>선택 기능 (설정에서 언제든 끄기 가능)</strong>:<ul><li><em>URL 제목 표시</em>: 기본적으로 꺼져 있습니다. 활성화한 경우에만 복사하거나 편집한 URL의 페이지 제목을 가져오기 위해 쿠키를 사용하지 않고 앱 자체의 추적 정보도 추가하지 않는 GET 요청을 해당 링크로 전송합니다. 단, URL 자체에 쿼리 파라미터(토큰이나 식별자 등)가 포함되어 있는 경우 해당 정보는 링크 대상 서버로 그대로 전송됩니다.</li><li><em>iCloud Drive 동기화</em>: 동기화 기능은 기본적으로 꺼져 있습니다. 이 기능을 켜면 사용자가 직접 선택한 폴더(iCloud Drive를 권장하며 다른 폴더도 선택 가능)에 데이터가 저장되어 동기화되며, 개발자의 서버를 거치지 않습니다. 동기화 폴더에는 복사 내용(동기화되는 항목 본문 데이터는 항목당 최대 15MB) 외에도 이미지 미리보기, OCR 인식 텍스트, 복사한 앱 이름, 파일 경로, 컬렉션, 동기화용 무작위 기기 식별 정보 등이 저장됩니다. 동기화를 꺼도 이미 저장된 데이터는 동기화 폴더에 남아 있습니다. 또한 공유 폴더를 선택하는 경우 해당 폴더에 접근할 수 있는 다른 사람이 내용을 읽을 수 있으므로 주의해 주세요.</li></ul>",
+            "<strong>백업 내보내기 및 복원</strong>: 내보낸 백업 파일(<code>.pastelclip</code>)에는 복사 기록, 이미지, 컬렉션 및 앱 설정(동기화 폴더 및 URL 제목 표시 설정 포함)이 포함됩니다. 파일은 LZFSE로 압축되지만 앱 자체 암호화는 적용되지 않으므로 안전한 곳에 보관해 주세요. 백업을 복원하면 현재 데이터와 설정이 백업 시점의 내용으로 대체됩니다.",
+            "<strong>민감 정보 자동 제외</strong>: 기본 설정에서는 제외 목록에 등록된 앱, 임시·기밀 데이터 식별 정보(마커)가 포함된 클립보드 항목, 보안 입력(Secure Input)이 활성화된 상태의 복사를 기록에서 제외합니다(제외 앱과 보호 기능은 설정에서 변경할 수 있으며, 모든 민감 정보를 자동으로 판별하는 것은 아닙니다).",
+            "<strong>문의</strong>: 이메일로 문의하실 경우 개발자는 발신자의 이메일 주소, 이름, 본문 및 첨부 파일을 수신합니다. 해당 정보는 문의에 대한 회신과 내용 조사 및 대응 목적으로만 사용됩니다. 문의 이메일은 Google의 이메일 서비스(Gmail)를 통해 수신합니다. 비밀번호나 민감한 정보가 포함된 클립보드 기록 및 스크린샷은 보내지 말아 주세요."
           ],
           backLink: "← PastelClip 홈으로",
           footer: "© 2026 PastelClip. All rights reserved."
