@@ -6,9 +6,12 @@
   <meta name="color-scheme" content="light dark" />
   <title>PastelClip — Clipboard Manager</title>
   <link rel="icon" type="image/png" href="./icon.png?v=3" />
+  <meta name="description" content="A clipboard manager for macOS 15 or later, with 10 pastel themes, offline OCR, and support for Photoshop &amp; Illustrator formats." />
   <meta property="og:title" content="PastelClip — Clipboard Manager" />
   <meta property="og:description" content="PastelClip for macOS: a clipboard manager with 10 pastel themes, offline OCR, and support for Photoshop &amp; Illustrator formats." />
-  <meta property="og:image" content="./og-banner.png?v=3" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://jbzcmnkbw2-ux.github.io/pastelclip-site/" />
+  <meta property="og:image" content="https://jbzcmnkbw2-ux.github.io/pastelclip-site/og-banner.png?v=3" />
   <meta name="twitter:card" content="summary_large_image" />
   <style>
     :root {
@@ -189,6 +192,8 @@
         color: var(--accent);
       }
     }
+    .requirements { font-weight: 600; }
+    .screenshot { display: block; width: 100%; height: auto; border-radius: 16px; margin: 16px 0 24px; }
     .hero-banner {
       width: 100%;
       aspect-ratio: 16 / 9;
@@ -219,7 +224,6 @@
     li { margin-bottom: 6px; }
     a { color: var(--accent); font-weight: 500; text-decoration: none; }
     a:hover { text-decoration: underline; }
-    .contact-email { margin: -6px 0 0; font-size: 14px; color: var(--muted); overflow-wrap: anywhere; user-select: all; -webkit-user-select: all; }
     .btn-row {
       display: flex;
       flex-wrap: wrap;
@@ -291,7 +295,7 @@
     <img class="hero-banner" src="./og-banner.png?v=3" alt="PastelClip" />
 
     <div class="header-row">
-      <span class="badge" id="i18n-badge"></span>
+      <span class="badge" id="i18n-badge">Clipboard Manager</span>
       <h1 id="i18n-title">
         <span class="sr-only">PastelClip</span>
         <svg class="wordmark-hero" viewBox="0 0 309.41 81.14" fill="currentColor" aria-hidden="true">
@@ -309,20 +313,32 @@
       </h1>
     </div>
 
-    <p id="i18n-intro"></p>
+    <p id="i18n-intro">A lightweight, privacy-first clipboard manager for macOS featuring 10 soothing pastel color themes to make everyday copy and paste effortless.</p>
+    <p class="requirements" id="i18n-requirements">Requires macOS 15 or later</p>
+    <img class="screenshot" id="i18n-screenshot" src="./screen-en.jpg" width="1600" height="1000" alt="PastelClip showing copied items as cards on the left and a large preview of the selected card on the right" />
 
-    <h2 id="i18n-features-heading"></h2>
-    <ul id="i18n-features-list"></ul>
+    <h2 id="i18n-features-heading">Key Features</h2>
+    <ul id="i18n-features-list">
+      <li><strong>10 Pastel Color Themes</strong> — Switch freely between Strawberry Milk, Lavender Mist, Mint Soda, and more in Light or Dark mode.</li>
+      <li><strong>Preserving design data</strong> — Save and restore supported formats from Photoshop and Illustrator, such as images and paths, within per-item size limits.</li>
+      <li><strong>Image text search and link titles</strong> — OCR runs locally on your Mac, and copied URL page titles appear when enabled in settings.</li>
+      <li><strong>Collections, search, and Queue</strong> — Organize with Collections, search quickly with keyboard controls and Quick Look previews, and retrieve items in order with Queue.</li>
+      <li><strong>Privacy-first with optional sync</strong> — With no tracking, history stays on your Mac by default, and enabling sync saves it to a chosen folder (iCloud Drive recommended). You can also export backups anytime.</li>
+    </ul>
 
-    <h2 id="i18n-adobe-heading"></h2>
-    <ul id="i18n-adobe-list"></ul>
+    <h2 id="i18n-adobe-heading">Copying from Photoshop and Illustrator</h2>
+    <ul id="i18n-adobe-list">
+      <li>In Photoshop, for a regular layer, select all with ⌘A or make a selection with a selection tool such as the Rectangular Marquee tool, then press ⌘C to copy it to the clipboard while preserving its appearance. Pressing ⌘C with only the bounding box selected will not copy the layer to the clipboard.</li>
+      <li>For shape layers, pressing ⌘C alone saves the shape path. Color is not included.</li>
+      <li>Select text with the Type tool and press ⌘C to save it as text. Pasting while editing text in Photoshop preserves the font and size.</li>
+      <li>In Illustrator, pressing ⌘C alone saves the data. Pasting back into Illustrator keeps shapes editable as paths.</li>
+    </ul>
 
-    <h2 id="i18n-contact-heading"></h2>
-    <p id="i18n-contact-desc"></p>
-    <p class="contact-email">pastelclip.app@gmail.com</p>
+    <h2 id="i18n-contact-heading">Contact</h2>
+    <p id="i18n-contact-desc">For questions, bug reports, or feedback, please reach out below.</p>
     <div class="btn-row">
-      <a class="pill-link" href="mailto:pastelclip.app@gmail.com" id="i18n-contact-btn"></a>
-      <a class="pill-link" href="./privacy.html" id="i18n-privacy-btn"></a>
+      <a class="pill-link" href="mailto:pastelclip.app@gmail.com" id="i18n-contact-btn">Contact Us</a>
+      <a class="pill-link" href="./privacy.html" id="i18n-privacy-btn">Privacy Policy</a>
     </div>
 
     <div class="footer" id="i18n-footer">© 2026 PastelClip. All rights reserved.</div>
@@ -336,6 +352,8 @@
           badge: "クリップボード・マネジャー",
           title: "PastelClip",
           intro: "10色の可愛いパステルカラーで毎日のコピー＆ペーストが楽しくなる、軽快で安心な macOS 用クリップボード・マネジャーです。",
+          requirements: "対応環境：macOS 15 以降",
+          screenshotAlt: "PastelClip の画面。左にコピーしたもののカード、右に選んだカードの内容が大きく表示されている",
           featuresHeading: "主な特徴",
           features: [
             "<strong>選べる 10 色のパステルカラー</strong> — ストロベリーミルク、ラベンダーミスト、ミントソーダなど気分に合わせて着せ替え可能。ライト／ダークモードにも対応しています。",
@@ -362,6 +380,8 @@
           badge: "Clipboard Manager",
           title: "PastelClip",
           intro: "A lightweight, privacy-first clipboard manager for macOS featuring 10 soothing pastel color themes to make everyday copy and paste effortless.",
+          requirements: "Requires macOS 15 or later",
+          screenshotAlt: "PastelClip showing copied items as cards on the left and a large preview of the selected card on the right",
           featuresHeading: "Key Features",
           features: [
             "<strong>10 Pastel Color Themes</strong> — Switch freely between Strawberry Milk, Lavender Mist, Mint Soda, and more in Light or Dark mode.",
@@ -388,6 +408,8 @@
           badge: "클립보드 관리자",
           title: "PastelClip",
           intro: "10가지 사랑스러운 파스텔 컬러로 매일의 복사·붙여넣기를 즐겁게 만들어 주는 가볍고 안전한 macOS 클립보드 관리자입니다.",
+          requirements: "지원 환경: macOS 15 이상",
+          screenshotAlt: "왼쪽에 복사한 항목의 카드, 오른쪽에 선택한 카드의 내용이 크게 표시된 PastelClip 화면",
           featuresHeading: "주요 기능",
           features: [
             "<strong>10가지 파스텔 컬러 테마</strong> — 딸기 우유, 라벤더 미스트, 민트 소다 등 취향에 맞게 선택할 수 있으며 라이트/다크 모드를 모두 지원합니다.",
@@ -450,6 +472,10 @@
 
         document.getElementById("i18n-badge").textContent = t.badge;
         document.getElementById("i18n-intro").textContent = t.intro;
+        document.getElementById("i18n-requirements").textContent = t.requirements;
+        const shot = document.getElementById("i18n-screenshot");
+        shot.src = "./screen-" + safe + ".jpg";
+        shot.alt = t.screenshotAlt;
         document.getElementById("i18n-features-heading").textContent = t.featuresHeading;
         document.getElementById("i18n-features-list").innerHTML = t.features.map((f) => "<li>" + f + "</li>").join("");
         document.getElementById("i18n-adobe-heading").textContent = t.adobeHeading;
