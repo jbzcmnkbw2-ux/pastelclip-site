@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><!-- sparkle-sign-warning:
+IMPORTANT: This file was signed by Sparkle. Any modifications to this file requires re-signing this file with generate_appcast or sign_update! The signed signature will be embedded at the end of this file.
+--><rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
+    <channel>
+        <title>PastelClip</title>
+        <item>
+            <title>1.0.1</title>
+            <pubDate>Mon, 28 Dec 2026 08:46:36 +0900</pubDate>
+            <sparkle:version>3</sparkle:version>
+            <sparkle:shortVersionString>1.0.1</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <enclosure url="https://jbzcmnkbw2-ux.github.io/pastelclip-site/direct/PastelClip-1.0.1-3.dmg" type="application/octet-stream" sparkle:edSignature="aSCDNMOJ6V5umWarUFoScqOzCp+Fmdp588W7XtJdFHbnDRdVp+W/Obj2XcZ/J3W4S/sDObV13cIZlu4prUTMBA==" length="7722391"></enclosure>
+        </item>
+    </channel>
+</rss><!-- sparkle-signatures:
+edSignature: lprtqihx/T7ue7nijJQYx/tsteuseK7f/Qp5EFb31pGvHEBKUJQ996ayuwEM5a+3xPfw7VD6r7vDAAv8wDg4Cg==
+length: 1057
+-->
