@@ -192,7 +192,7 @@
         color: var(--accent);
       }
     }
-    .requirements { font-weight: 600; }
+    .requirements { margin-bottom: 4px; }
     .screenshot { display: block; width: 100%; height: auto; border-radius: 16px; margin: 16px 0 24px; }
     .hero-banner {
       width: 100%;
@@ -220,7 +220,7 @@
     h2 { margin: 26px 0 10px; font-size: 16.5px; font-weight: 600; color: var(--accent); }
     strong { font-weight: 600; }
     p, li { line-height: 1.75; color: var(--text); }
-    ul { padding-left: 20px; margin: 0; }
+    ul, ol { padding-left: 20px; margin: 0; }
     li { margin-bottom: 6px; }
     a { color: var(--accent); font-weight: 500; text-decoration: none; }
     a:hover { text-decoration: underline; }
@@ -314,8 +314,14 @@
     </div>
 
     <p id="i18n-intro">A lightweight, privacy-first clipboard manager for macOS featuring 10 soothing pastel color themes to make everyday copy and paste effortless.</p>
-    <p class="requirements" id="i18n-requirements">Requires macOS 15 or later</p>
     <img class="screenshot" id="i18n-screenshot" src="./screen-en.jpg" width="1600" height="1000" alt="PastelClip showing copied items as cards on the left and a large preview of the selected card on the right" />
+
+    <h2 id="i18n-usage-heading">How to Use</h2>
+    <ol id="i18n-usage-list">
+      <li>Copy as you normally do, and what you copy is saved in PastelClip.</li>
+      <li>Open PastelClip with a keyboard shortcut or by clicking its icon in the menu bar.</li>
+      <li>Select the card you want to use and copy it, then press ⌘V where you want to paste.</li>
+    </ol>
 
     <h2 id="i18n-features-heading">Key Features</h2>
     <ul id="i18n-features-list">
@@ -341,7 +347,10 @@
       <a class="pill-link" href="./privacy.html" id="i18n-privacy-btn">Privacy Policy</a>
     </div>
 
-    <div class="footer" id="i18n-footer">© 2026 PastelClip. All rights reserved.</div>
+    <div class="footer">
+      <div class="requirements" id="i18n-requirements">Requires macOS 15 or later</div>
+      <div id="i18n-footer">© 2026 PastelClip. All rights reserved.</div>
+    </div>
   </main>
 
   <script>
@@ -354,6 +363,12 @@
           intro: "10色の可愛いパステルカラーで毎日のコピー＆ペーストが楽しくなる、軽快で安心な macOS 用クリップボード・マネジャーです。",
           requirements: "対応環境：macOS 15 以降",
           screenshotAlt: "PastelClip の画面。左にコピーしたもののカード、右に選んだカードの内容が大きく表示されている",
+          usageHeading: "使い方",
+          usage: [
+            "いつもどおりコピーするだけで、コピーした内容が PastelClip に保存されます。",
+            "PastelClip を開くときは、ショートカットキーを使うか、メニューバーのアイコンをクリックします。",
+            "使いたいカードを選んでコピーし、貼り付けたい場所で ⌘V を押してペーストします。"
+          ],
           featuresHeading: "主な特徴",
           features: [
             "<strong>選べる 10 色のパステルカラー</strong> — ストロベリーミルク、ラベンダーミスト、ミントソーダなど気分に合わせて着せ替え可能。ライト／ダークモードにも対応しています。",
@@ -382,6 +397,12 @@
           intro: "A lightweight, privacy-first clipboard manager for macOS featuring 10 soothing pastel color themes to make everyday copy and paste effortless.",
           requirements: "Requires macOS 15 or later",
           screenshotAlt: "PastelClip showing copied items as cards on the left and a large preview of the selected card on the right",
+          usageHeading: "How to Use",
+          usage: [
+            "Copy as you normally do, and what you copy is saved in PastelClip.",
+            "Open PastelClip with a keyboard shortcut or by clicking its icon in the menu bar.",
+            "Select the card you want to use and copy it, then press ⌘V where you want to paste."
+          ],
           featuresHeading: "Key Features",
           features: [
             "<strong>10 Pastel Color Themes</strong> — Switch freely between Strawberry Milk, Lavender Mist, Mint Soda, and more in Light or Dark mode.",
@@ -410,6 +431,12 @@
           intro: "10가지 사랑스러운 파스텔 컬러로 매일의 복사·붙여넣기를 즐겁게 만들어 주는 가볍고 안전한 macOS 클립보드 관리자입니다.",
           requirements: "지원 환경: macOS 15 이상",
           screenshotAlt: "왼쪽에 복사한 항목의 카드, 오른쪽에 선택한 카드의 내용이 크게 표시된 PastelClip 화면",
+          usageHeading: "사용 방법",
+          usage: [
+            "평소처럼 복사하기만 하면 복사한 내용이 PastelClip에 저장됩니다.",
+            "PastelClip은 단축키를 누르거나 메뉴 막대의 아이콘을 클릭해 열 수 있습니다.",
+            "사용할 카드를 선택해 복사한 뒤, 붙여넣을 위치에서 ⌘V를 누르면 붙여넣을 수 있습니다."
+          ],
           featuresHeading: "주요 기능",
           features: [
             "<strong>10가지 파스텔 컬러 테마</strong> — 딸기 우유, 라벤더 미스트, 민트 소다 등 취향에 맞게 선택할 수 있으며 라이트/다크 모드를 모두 지원합니다.",
@@ -476,6 +503,8 @@
         const shot = document.getElementById("i18n-screenshot");
         shot.src = "./screen-" + safe + ".jpg";
         shot.alt = t.screenshotAlt;
+        document.getElementById("i18n-usage-heading").textContent = t.usageHeading;
+        document.getElementById("i18n-usage-list").innerHTML = t.usage.map((f) => "<li>" + f + "</li>").join("");
         document.getElementById("i18n-features-heading").textContent = t.featuresHeading;
         document.getElementById("i18n-features-list").innerHTML = t.features.map((f) => "<li>" + f + "</li>").join("");
         document.getElementById("i18n-adobe-heading").textContent = t.adobeHeading;
