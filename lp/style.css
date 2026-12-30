@@ -1,7 +1,7 @@
 /* --dec は見出しと名前の飾り書体、--txt は本文（読み込みのいらない普通のゴシック体） */
-:root{--page:#FFC9DB;--accent:#f073a1;--btn:#cc4078;--btnInk:#fff;--second:#fcb8cf;--ink:#3b2730;--deep:color-mix(in srgb,var(--btn) 78%,#2a1520);--counter:color-mix(in srgb,var(--accent) 46%,#8a5a44);--dec:"Kaisei Tokumin","Kaisei Decol","Hiragino Mincho ProN",serif;--txt:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI",Meiryo,"Noto Sans JP",sans-serif}
+:root{--page:#FFC9DB;--night:#43222F;--accent:#f073a1;--btn:#cc4078;--btnInk:#fff;--second:#fcb8cf;--ink:#3b2730;--deep:color-mix(in srgb,var(--btn) 78%,#2a1520);--counter:color-mix(in srgb,var(--accent) 46%,#8a5a44);--dec:"Kaisei Tokumin","Kaisei Decol","Hiragino Mincho ProN",serif;--txt:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI",Meiryo,"Noto Sans JP",sans-serif}
 :root:lang(en){--dec:"Kaisei Decol",Georgia,serif;--txt:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
-:root:lang(ko){--dec:"Gowun Batang","AppleMyungjo",serif;--txt:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif}
+:root:lang(ko){--dec:"Sunflower","Apple SD Gothic Neo","Malgun Gothic",sans-serif;--txt:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif}
 .nite{--ink:#fff6ee;--counter:color-mix(in srgb,var(--accent) 30%,#2c1c1a)}
 *{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;color-scheme:light}
 body{margin:0;background:#fffaf4;color:#3b2730;font:400 16px/1.8 var(--txt);overflow-x:clip;-webkit-font-smoothing:antialiased}
