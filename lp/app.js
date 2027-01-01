@@ -55,6 +55,14 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-t]");b&&se
 $("lamp").onclick=()=>{nite=!nite;set(cur)};
 const dn=v=>{$("dn").style.setProperty("--x",v+"%");const a=$("dimg").getBoundingClientRect(),w=$("dn").getBoundingClientRect(),x=w.left+w.width*v/100;$("dimg").style.clipPath=`inset(0 ${Math.max(0,Math.min(100,(a.right-x)/a.width*100))}% 0 0)`};
 $("rg").oninput=e=>dn(+e.target.value);addEventListener("resize",()=>dn(+$("rg").value));
+// iPhone の入力欄は、つまみそのものに触れないと動かない。指とマウスの動きはこちらで受けて、入力欄はキーボードと読み上げのために残す
+{const s=$("dn"),rg=$("rg");let hold=null;
+const slide=e=>{const w=s.getBoundingClientRect(),v=Math.max(0,Math.min(100,(e.clientX-w.left)/w.width*100));rg.value=v;dn(v)};
+s.onpointerdown=e=>{if(!e.isPrimary||e.button)return;hold={x:e.clientX,on:e.pointerType==="mouse"};s.setPointerCapture(e.pointerId);if(hold.on){e.preventDefault();rg.focus({preventScroll:true});slide(e)}};
+// 指は、横に動かしたか、その場で離したときだけ動かす（縦のスクロールでは動かさない）
+s.onpointermove=e=>{if(!hold||!e.isPrimary)return;if(Math.abs(e.clientX-hold.x)>4)hold.on=true;if(hold.on)slide(e)};
+s.onpointerup=e=>{if(!hold||!e.isPrimary)return;slide(e);hold=null};
+s.onpointercancel=e=>{if(e.isPrimary)hold=null}}
 set(1,true);dn(50);
 $("lang").onchange=e=>{location.href=e.target.value};
 /* 1日いくら？ 硬貨は1枚に満たない分を、切り分けたケーキの形で見せる */
