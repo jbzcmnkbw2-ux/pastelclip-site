@@ -8,6 +8,7 @@ body{margin:0;background:#fffaf4;color:#3b2730;font:400 16px/1.8 var(--txt);over
 h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--dec);font-weight:700;word-break:keep-all;line-height:1.35;text-wrap:balance}
 button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}:focus-visible{outline:3px solid var(--btn);outline-offset:3px}
 img,svg{display:block}img{max-width:100%;height:auto}
+.u{display:inline-block} /* 見出しの中で、なるべく途中で折らないまとまり */
 .pad{padding-inline:max(22px,5vw)}
 .buy{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:6px 26px;border-radius:99px;background:var(--btn);color:var(--btnInk);font:700 16px/1.4 var(--dec);text-decoration:none;transition:transform .2s,background-color .5s}.buy:hover{transform:translateY(-2px)}
 /* 店内 */
