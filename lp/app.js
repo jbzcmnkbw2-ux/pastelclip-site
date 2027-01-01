@@ -53,16 +53,20 @@ $("cups").innerHTML=THEMES.map((t,i)=>`<button data-t="${i}">${draw(t.id)}<span>
 $("rail").innerHTML=THEMES.map((t,i)=>`<button class="slip" data-t="${i}" style="--c:${i?t.accent:"#b899f5"};--d:${t.btn}"><b>${t.name}</b><span>${LINES[t.id]}</span></button>`).join("");
 document.addEventListener("click",e=>{const b=e.target.closest("[data-t]");b&&set(+b.dataset.t)});
 $("lamp").onclick=()=>{nite=!nite;set(cur)};
-const dn=v=>{$("dn").style.setProperty("--x",v+"%");const a=$("dimg").getBoundingClientRect(),w=$("dn").getBoundingClientRect(),x=w.left+w.width*v/100;$("dimg").style.clipPath=`inset(0 ${Math.max(0,Math.min(100,(a.right-x)/a.width*100))}% 0 0)`};
-$("rg").oninput=e=>dn(+e.target.value);addEventListener("resize",()=>dn(+$("rg").value));
+let dnx=50;const dn=v=>{dnx=v;$("dn").style.setProperty("--x",v+"%");const a=$("dimg").getBoundingClientRect(),w=$("dn").getBoundingClientRect(),x=w.left+w.width*v/100;$("dimg").style.clipPath=`inset(0 ${Math.max(0,Math.min(100,(a.right-x)/a.width*100))}% 0 0)`};
+$("rg").oninput=e=>dn(+e.target.value);addEventListener("resize",()=>dn(dnx));
 // iPhone の入力欄は、つまみそのものに触れないと動かない。指とマウスの動きはこちらで受けて、入力欄はキーボードと読み上げのために残す
 {const s=$("dn"),rg=$("rg");let hold=null;
 const slide=e=>{const w=s.getBoundingClientRect(),v=Math.max(0,Math.min(100,(e.clientX-w.left)/w.width*100));rg.value=v;dn(v)};
-s.onpointerdown=e=>{if(!e.isPrimary||e.button)return;hold={x:e.clientX,on:e.pointerType==="mouse"};s.setPointerCapture(e.pointerId);if(hold.on){e.preventDefault();rg.focus({preventScroll:true});slide(e)}};
-// 指は、横に動かしたか、その場で離したときだけ動かす（縦のスクロールでは動かさない）
-s.onpointermove=e=>{if(!hold||!e.isPrimary)return;if(Math.abs(e.clientX-hold.x)>4)hold.on=true;if(hold.on)slide(e)};
-s.onpointerup=e=>{if(!hold||!e.isPrimary)return;slide(e);hold=null};
-s.onpointercancel=e=>{if(e.isPrimary)hold=null}}
+// 見えている丸（style.css の .line::after、高さ56%）の上か。指は少し外れても受ける
+const knob=e=>{const w=s.getBoundingClientRect();return Math.hypot(e.clientX-w.left-w.width*rg.value/100,e.clientY-w.top-w.height*.56)<44};
+s.onpointerdown=e=>{if(!e.isPrimary||e.button)return;const mouse=e.pointerType==="mouse";hold={x:e.clientX,y:e.clientY,on:mouse||knob(e)};s.setPointerCapture(e.pointerId);if(mouse){e.preventDefault();rg.focus({preventScroll:true});slide(e)}};
+// 丸の外をなぞった指は、横に動いたと分かった時点で線を動かす。縦のままならページのスクロールが始まり、pointercancel で離れる
+s.onpointermove=e=>{if(!hold||!e.isPrimary)return;if(!hold.on){const x=Math.abs(e.clientX-hold.x),y=Math.abs(e.clientY-hold.y);if(Math.max(x,y)<4||y>x*1.5)return;hold.on=true}slide(e)};
+s.onpointerup=e=>{if(!hold||!e.isPrimary)return;if(hold.on||Math.hypot(e.clientX-hold.x,e.clientY-hold.y)<10)slide(e);hold=null};
+s.onpointercancel=e=>{if(e.isPrimary)hold=null};
+// 線を動かしている間は、指が上下にずれてもスクロールに切り替えさせない（切り替わると、そこで線が止まる）
+for(const t of["touchstart","touchmove"])s.addEventListener(t,e=>{if(hold&&hold.on&&e.touches.length===1&&e.cancelable)e.preventDefault()},{passive:false})}
 set(1,true);dn(50);
 $("lang").onchange=e=>{location.href=e.target.value};
 /* 1日いくら？ 硬貨は1枚に満たない分を、切り分けたケーキの形で見せる */
